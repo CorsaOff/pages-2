@@ -1,0 +1,42 @@
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333;
+    --primary-color: #007bff;
+    --header-bg: #f8f9fa;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f4f4f4;
+    --header-bg: #333;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    transition: 0.3s;
+}
+
+.container { width: 80%; margin: 0 auto; }
+
+header {
+    background: var(--header-bg);
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+nav { display: flex; justify-content: space-between; align-items: center; }
+.nav-links { display: flex; list-style: none; gap: 20px; }
+.nav-links a { text-decoration: none; color: var(--text-color); font-weight: bold; }
+.nav-links a.active { color: var(--primary-color); }
+
+.hero { text-align: center; padding: 100px 0; background: linear-gradient(45deg, #007bff, #00c6ff); color: white; }
+
+.stats { display: flex; justify-content: space-around; padding: 50px 0; text-align: center; }
+
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* Для простоты; в идеале тут бургер-меню */
+    .container { width: 95%; }
+}
